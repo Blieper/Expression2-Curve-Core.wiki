@@ -1,0 +1,61 @@
+=Console Commands=
+{|style="background:#E6E6FA"
+!align="left" width="150"| Command
+!align="left" width="1000"| Description
+|-
+| wire_expression2_curves_mindistance || Smallest distance per point for equidistant look-up tables.
+|-
+| wire_expression2_curves_maxsteps  || Max amount of steps for functions that need to iterate in loops (length(), closestPoint(), LUT functions)
+|}
+=Functions=
+{|style="background:#E6E6FA"
+!align="left" width="150"| Function
+!align="left" width="60"| Returns
+!align="left" width="1000"| Description
+|-
+| createCurve(V,V,V) || [[XCR]] || Creates a quadratic bezier curve based on the input positions.
+|-
+| createCurve(V,V,V,V) || [[XCR]] || Creates a cubic bezier curve based on the input positions.
+|-
+| XCR:end() || [[V]] || Returns the end point of a curve.
+|-
+| XCR:start() || [[V]] || Returns the start point of a curve.
+|-
+| XCR:length() || [[N]] || Calculates the length of a curve over 100 points.
+|-
+| XCR:length(N) || [[N]] || Calculates the length of a curve over p points.
+|-
+| XCR:tangent(N) || [[V]] || Returns the non-normalized tangent of a curve at N.
+|-
+| XCR:get(N) || [[N]] || Returns the position of control point N.
+|-
+| XCR:set(N) || [[N]] || Sets the position of control point N.
+|-
+| XCR:point(N) || [[V]] || Returns the position on the curve based on N.
+|-
+| XCR:closestPoint(V) || [[V]] || Returns the closest point on the curve to input vector.
+|-
+| XCR:closestPoint(V) || [[V]] || Returns the closest point on the curve to input vector.
+|-
+| XCR:closestPoint(V,N) || [[V]] || Returns the closest point on the curve to input vector over N points.
+|-
+| XCR:getLUT(N) || [[R]] || Returns a look-up table (or array in this case) of points on the curve. The amount of points is determined by 'steps'.
+|-
+| XCR:equidistantLUT(N1) || [[R]] || Returns a look-up table (or array in this case) of points on the curve. Every point is 'N1' units away from the previous one.
+|-
+| XCR:equidistantLUT(N1,N2) || [[R]] || Returns a look-up table (or array in this case) of points on the curve. Every point is 'N1' units away from the previous one. Calculated with 'N2' amount of precision (higher N2 = more precision, slower performance).
+|-
+| XCR:equidistantLUT(N1,N2,N3) || [[R]] || Returns a look-up table (or array in this case) of points on the curve. Every point is 'N2' units away from the previous one. Calculated with 'N2' amount of precision (higher N2 = more precision, slower performance). 'N3' == 1; clamp to 1 on the curve, else continue on.
+|-
+| XCR:getTangentLUT(N) || [[R]] || Returns a look-up table (or array in this case) of tangents on the curve. The amount of tangents is determined by 'steps'.
+|-
+| XCR:equidistantTangentLUT(N1) || [[R]] || Returns a look-up table (or array in this case) of tangents on the curve. Every tangent is 'N1' units away from the previous one.
+|-
+| XCR:equidistantTangentLUT(N1,N2) || [[R]] || Returns a look-up table (or array in this case) of tangents on the curve. Every tangent is 'N1' units away from the previous one. Calculated with 'N2' amount of precision (higher N2 = more precision, slower performance).
+|-
+| XCR:equidistantTangentLUT(N1,N2,N3) || [[R]] || Returns a look-up table (or array in this case) of tangents on the curve. Every tangent is 'N2' units away from the previous one. Calculated with 'N2' amount of precision (higher N2 = more precision, slower performance). 'N3' == 1; clamp to 1 on the curve, else continue on.
+|-
+| XCR:getOffset(N1,N2,V) || [[V]] || Returns an offset position based on the given normal, offset amount 'N2' at point 'N1'.
+|-
+| XCR:getOffset(N1,N2) || [[V]] || Returns an offset position based on a vector going up, offset amount 'N2' at point 'N1'.
+|}
